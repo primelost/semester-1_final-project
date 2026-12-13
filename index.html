@@ -3,13 +3,168 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Старт семестрового проекта</title>
+    <meta name="theme-color" content="#245f7f" />
+    <title>RockWay — скалодром для знакомства со спортом</title>
   </head>
   <body>
     <main>
-      <h1>Стартовый проект</h1>
-      <p id="startup-status">Модуль TypeScript ещё не подключён.</p>
-      <p>Задание и требования находятся в README.md.</p>
+      <header class="page-header" id="top">
+        <div>
+          <p class="eyebrow">ROCKWAY · СКАЛОДРОМ ДЛЯ НАЧИНАЮЩИХ</p>
+          <h1>Первый шаг к новой высоте</h1>
+          <p class="page-header__description">
+            Выберите занятие, познакомьтесь со скалолазанием и забронируйте место в удобном темпе.
+          </p>
+        </div>
+        <img
+          class="page-header__image"
+          src="/climbing-wall.svg"
+          alt="Стилизованная скалодромная стена с зацепами"
+        />
+      </header>
+
+      <section class="stats" aria-label="Сводка по каталогу">
+        <p>Программ в каталоге<strong id="stat-items">—</strong></p>
+        <p>Свободных мест<strong id="stat-free">—</strong></p>
+        <p>Активных заявок<strong id="stat-bookings">—</strong></p>
+      </section>
+
+      <section class="panel catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">КАТАЛОГ</p>
+            <h2 id="catalog-title">Найдите свой маршрут</h2>
+          </div>
+          <p class="catalog__count" id="catalog-count" aria-live="polite">Загрузка каталога...</p>
+        </div>
+
+        <div class="filters" role="search">
+          <label class="field">
+            <span>Поиск по названию</span>
+            <input
+              id="search"
+              name="search"
+              type="search"
+              placeholder="Например, техника"
+              autocomplete="off"
+            />
+          </label>
+          <label class="field">
+            <span>Категория</span>
+            <select id="category" name="category">
+              <option value="all">Все категории</option>
+              <option value="intro">Знакомство</option>
+              <option value="training">Тренировка</option>
+              <option value="family">Семья</option>
+            </select>
+          </label>
+          <button class="button" id="reset-filters" type="button">Сбросить фильтры</button>
+        </div>
+
+        <p id="catalog-status" class="status" role="status" aria-live="polite">Загрузка...</p>
+        <div id="item-grid" class="item-grid" data-testid="catalog"></div>
+      </section>
+
+      <section class="panel booking-panel" aria-labelledby="booking-title">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">ЗАПИСЬ</p>
+            <h2 id="booking-title">Забронировать место</h2>
+          </div>
+        </div>
+
+        <div id="details" class="details" data-testid="details">Выберите карточку маршрута.</div>
+
+        <form id="booking-form" novalidate>
+          <input type="hidden" name="itemId" id="item-id" />
+          <div class="booking-fields">
+            <div class="form-field">
+              <label class="field" for="name">
+                <span>Имя участника</span>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="60"
+                  aria-describedby="name-error"
+                />
+              </label>
+              <p class="field-error" id="name-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="field" for="email">
+                <span>Email</span>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="120"
+                  aria-describedby="email-error"
+                />
+              </label>
+              <p class="field-error" id="email-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="field" for="quantity">
+                <span>Количество мест, 1–5</span>
+                <input
+                  id="quantity"
+                  name="quantity"
+                  type="text"
+                  inputmode="numeric"
+                  value="1"
+                  aria-describedby="quantity-error"
+                />
+              </label>
+              <p class="field-error" id="quantity-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="field" for="comment">
+                <span>Комментарий</span>
+                <textarea
+                  id="comment"
+                  name="comment"
+                  rows="3"
+                  maxlength="200"
+                  placeholder="Например, есть опыт?"
+                  aria-describedby="comment-error"
+                ></textarea>
+              </label>
+              <p class="field-error" id="comment-error"></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button--primary" id="submit-booking" type="submit">
+              Забронировать
+            </button>
+            <button class="button button--secondary" id="clear-form" type="button">
+              Очистить форму
+            </button>
+          </div>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel bookings" aria-labelledby="bookings-title">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">ИСТОРИЯ</p>
+            <h2 id="bookings-title">Мои заявки на этом устройстве</h2>
+          </div>
+          <button class="button" id="refresh-data" type="button">Обновить журнал</button>
+        </div>
+        <p id="bookings-status" class="status" role="status" aria-live="polite"></p>
+        <div id="booking-list" class="booking-list" data-testid="bookings"></div>
+      </section>
+
+      <p class="hint">Учебный проект: все предложения и данные вымышлены.</p>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

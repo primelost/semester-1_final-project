@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" role="img" aria-label="Стилизованная скалодромная стена">
+  <rect width="700" height="500" fill="#9eb6aa"/>
+  <path d="M510 500V155l190-78v423z" fill="#c9d6cd"/>
+  <path d="M510 155l190-78" fill="none" stroke="#eef3ef" stroke-width="10"/>
+  <g fill="#ef6b3b">
+    <circle cx="552" cy="225" r="18"/><circle cx="608" cy="185" r="15"/><circle cx="576" cy="330" r="22"/><circle cx="645" cy="285" r="12"/>
+  </g>
+  <g fill="#4f7e76">
+    <circle cx="535" cy="280" r="10"/><circle cx="625" cy="365" r="18"/><circle cx="572" cy="410" r="12"/><circle cx="660" cy="220" r="15"/>
+  </g>
+  <path d="M600 500c-20-80-20-120 5-158" fill="none" stroke="#173d3a" stroke-width="8"/>
+  <circle cx="607" cy="335" r="25" fill="#f7f8f4" stroke="#173d3a" stroke-width="6"/>
+  <path d="M590 353l-25 67m55-58l26 54m-64-73l-34-30m88 22l38-38" fill="none" stroke="#173d3a" stroke-width="10" stroke-linecap="round"/>
+</svg>

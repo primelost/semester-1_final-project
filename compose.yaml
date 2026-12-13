@@ -1,0 +1,14 @@
+services:
+  rockway:
+    build: .
+    ports:
+      - '3001:3001'
+    environment:
+      PORT: 3001
+      CLIMB_DATA_DIR: /app/data
+    volumes:
+      - rockway-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  rockway-data:
