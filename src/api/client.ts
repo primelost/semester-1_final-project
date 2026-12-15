@@ -76,6 +76,7 @@ export class ApiClient {
   constructor(private readonly fetcher: FetchLike = globalThis.fetch.bind(globalThis)) {}
 
   getItems(): Promise<Item[]> {
+    // * Задание 8 *
     return request(this.fetcher, '/api/items', undefined, isItemArray)
   }
 

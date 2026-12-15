@@ -44,7 +44,8 @@ export class ItemCardElement extends HTMLElement {
     if (!(target instanceof Element)) return
     if (!target.closest('[data-action="select"]') || !this._item) return
     this.dispatchEvent(
-      new CustomEvent<{ id: string }>('item-select', {
+      // * Задание 5 *
+      new CustomEvent<{ id: string }>('defense-select', {
         detail: { id: this._item.id },
         bubbles: true,
         composed: true,

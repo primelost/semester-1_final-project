@@ -8,7 +8,8 @@ export interface Draft {
   comment: string
 }
 
-export const DRAFT_KEY = 'climb-draft-v1'
+// * Задание 4 *
+export const DRAFT_KEY = 'climb-draft-v1:defense'
 
 export function loadDraft(storage: Storage): Draft | null {
   const raw = storage.getItem(DRAFT_KEY)

@@ -123,10 +123,13 @@
               </label>
               <p class="field-error" id="quantity-error"></p>
             </div>
-
             <div class="form-field">
               <label class="field" for="comment">
-                <span>Комментарий</span>
+                <!-- * Задание 3 * -->
+                <span class="comment-label">
+                  <span>Комментарий</span>
+                  <output id="comment-count" aria-live="polite">Комментарий: 0 / 200</output>
+                </span>
                 <textarea
                   id="comment"
                   name="comment"

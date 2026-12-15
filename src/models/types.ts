@@ -3,6 +3,11 @@ export type CategoryId = (typeof CATEGORY_IDS)[number]
 
 export type BookingStatus = 'active' | 'cancelled'
 
+// * Задание 6 *
+export function getBookingStatusLabel(status: BookingStatus): string {
+  return status === 'active' ? 'Действует' : 'Отменена'
+}
+
 export interface Item {
   id: string
   title: string

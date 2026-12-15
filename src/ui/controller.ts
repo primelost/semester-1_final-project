@@ -2,7 +2,7 @@ import { ApiClient, ApiError } from '../api/client'
 import { ItemCardElement } from '../components/item-card'
 import { isQuantityValid } from '../domain/availability'
 import { parseQuantity, validateBookingInput } from '../domain/validation'
-import type { Booking, Item } from '../models/types'
+import { getBookingStatusLabel, type Booking, type Item } from '../models/types'
 import { clearDraft, loadDraft, saveDraft, type Draft } from '../storage/draft'
 import { loadFilters, saveFilters, type FilterState } from '../storage/filters'
 
@@ -31,6 +31,8 @@ export class AppController {
   start(): void {
     this.restoreSession()
     this.restoreDraft()
+    // * Задание 3 *
+    this.updateCommentCount()
     this.bindEvents()
     void this.refresh()
   }
@@ -90,7 +92,8 @@ export class AppController {
     })
     element<HTMLButtonElement>('refresh-data').addEventListener('click', () => void this.refresh())
 
-    this.grid.addEventListener('item-select', (event) => {
+    // * Задание 5 *
+    this.grid.addEventListener('defense-select', (event) => {
       if (!(event instanceof CustomEvent)) return
       const id = (event.detail as { id?: unknown }).id
       if (typeof id !== 'string') return
@@ -101,7 +104,11 @@ export class AppController {
       event.preventDefault()
       void this.submitBooking()
     })
-    this.form.addEventListener('input', () => this.saveDraft())
+    this.form.addEventListener('input', () => {
+      // * Задание 3 *
+      this.updateCommentCount()
+      this.saveDraft()
+    })
     element<HTMLButtonElement>('clear-form').addEventListener('click', () => this.clearForm())
 
     element<HTMLElement>('booking-list').addEventListener('click', (event) => {
@@ -144,6 +151,7 @@ export class AppController {
     this.form.reset()
     element<HTMLInputElement>('quantity').value = '1'
     element<HTMLInputElement>('item-id').value = ''
+    this.updateCommentCount()
     this.clearErrors()
     try {
       clearDraft(window.localStorage)
@@ -169,21 +177,25 @@ export class AppController {
       this.renderDetails()
       this.renderBookings()
     } catch (error) {
-      const message = this.errorMessage(error)
+      // * Задание 8 *
+      const reason = this.errorMessage(error).replace(/[.!?]+$/, '')
+      const message = `Не удалось загрузить каталог: ${reason}. Повторите попытку.`
       this.status.textContent = this.items.length
         ? `${message} Известные данные сохранены до подключения к серверу.`
-        : `${message} Повторите загрузку.`
+        : message
       if (this.items.length) this.renderCatalog()
       this.renderBookings()
     }
   }
 
   private renderCatalog(): void {
+    // * Задание 2 *
     const search = this.filters.search.trim().toLocaleLowerCase()
     const filtered = this.items.filter(
       (item) =>
         (this.filters.category === 'all' || item.category === this.filters.category) &&
-        item.title.toLocaleLowerCase().includes(search),
+        (item.title.toLocaleLowerCase().includes(search) ||
+          item.description.toLocaleLowerCase().includes(search)),
     )
     this.count.textContent = `Найдено маршрутов: ${filtered.length}`
     this.updateStats()
@@ -270,7 +282,8 @@ export class AppController {
       meta.className = 'booking-card__meta'
       const badge = document.createElement('span')
       badge.className = `badge${booking.status === 'cancelled' ? ' badge--cancelled' : ''}`
-      badge.textContent = booking.status === 'active' ? 'Активна' : 'Отменена'
+      // * Задание 6 *
+      badge.textContent = getBookingStatusLabel(booking.status)
       meta.append(badge)
       if (booking.status === 'active') {
         const cancel = document.createElement('button')
@@ -301,6 +314,12 @@ export class AppController {
     for (const name of ['name', 'email', 'quantity', 'comment']) {
       element<HTMLElement>(`${name}-error`).textContent = ''
     }
+  }
+
+  private updateCommentCount(): void {
+    const comment = element<HTMLTextAreaElement>('comment').value
+    element<HTMLOutputElement>('comment-count').textContent =
+      `Комментарий: ${comment.length} / 200`
   }
 
   private async submitBooking(): Promise<void> {
@@ -353,6 +372,7 @@ export class AppController {
       element<HTMLInputElement>('email').value = ''
       element<HTMLTextAreaElement>('comment').value = ''
       element<HTMLInputElement>('quantity').value = '1'
+      this.updateCommentCount()
       try {
         clearDraft(window.localStorage)
       } catch {

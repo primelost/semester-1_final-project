@@ -200,15 +200,17 @@ const server = http.createServer(async (req, res) => {
       if (
         name.length < 2 ||
         name.length > 60 ||
+        // * Задание 7 *
         body.quantity < 1 ||
-        body.quantity > 5 ||
+        body.quantity > 3 ||
         email.length > 120
       ) {
         return error(
           res,
           400,
+          // * Задание 7 *
           'VALIDATION_ERROR',
-          'Имя должно быть от 2 до 60 символов, количество — от 1 до 5.',
+          'Имя должно быть от 2 до 60 символов, количество — от 1 до 3.',
         )
       }
       if (body.comment !== undefined && body.comment.length > 200) {
