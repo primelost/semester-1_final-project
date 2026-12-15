@@ -318,8 +318,7 @@ export class AppController {
 
   private updateCommentCount(): void {
     const comment = element<HTMLTextAreaElement>('comment').value
-    element<HTMLOutputElement>('comment-count').textContent =
-      `Комментарий: ${comment.length} / 200`
+    element<HTMLOutputElement>('comment-count').textContent = `Комментарий: ${comment.length} / 200`
   }
 
   private async submitBooking(): Promise<void> {
